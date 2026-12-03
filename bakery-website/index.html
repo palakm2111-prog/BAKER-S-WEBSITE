@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Little Oven Bakery</title>
+<link href="https://fonts.googleapis.com/css2?family=Young+Serif&family=Figtree:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#dfe9c8;--surface:#f6fbe9;--ink:#3b1f3a;--mut:#6b506a;--butter:#ffd66b;--rose:#f4a5b8;--line:#3b1f3a;--btn:#3b1f3a;--btnink:#ffd66b;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#241526;--surface:#33203a;--ink:#f7ecd0;--mut:#c9b3c6;--butter:#ffd66b;--rose:#d9798f;--line:#f7ecd0;--btn:#ffd66b;--btnink:#241526}}
+:root[data-theme="dark"]{--bg:#241526;--surface:#33203a;--ink:#f7ecd0;--mut:#c9b3c6;--butter:#ffd66b;--rose:#d9798f;--line:#f7ecd0;--btn:#ffd66b;--btnink:#241526}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:70px}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:Figtree,system-ui,-apple-system,"Segoe UI",sans-serif;font-size:1.05rem;line-height:1.55}
+h1,h2,h3{font-family:"Young Serif",Georgia,serif;font-weight:400;margin:0;line-height:1.05}
+a{color:inherit}
+.wrap{max-width:1040px;margin:0 auto;padding:0 20px}
+header{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:var(--bg);border-bottom:2px solid var(--line)}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--bg);z-index:6}
+nav{display:flex;justify-content:space-between;align-items:center;height:58px}
+.logo{font-family:"Young Serif",Georgia,serif;font-size:1.3rem;text-decoration:none}
+nav .links{display:flex;gap:18px;font-weight:600;font-size:.95rem}
+nav .links a{text-decoration:none}
+nav .links a:hover{text-decoration:underline;text-underline-offset:4px}
+.hero{padding:56px 0 48px;display:grid;gap:32px;align-items:center}
+@media(min-width:800px){.hero{grid-template-columns:1.25fr 1fr}}
+.hero h1{font-size:clamp(2.8rem,8vw,5.6rem);letter-spacing:-.02em}
+.hero p{max-width:34ch;font-size:1.2rem;margin:18px 0 26px}
+.btn{display:inline-block;background:var(--btn);color:var(--btnink);font:inherit;font-weight:700;border:0;border-radius:999px;padding:13px 26px;text-decoration:none;cursor:pointer}
+.btn:focus-visible,a:focus-visible,button:focus-visible{outline:3px solid var(--rose);outline-offset:3px}
+.board{background:var(--butter);color:#3b1f3a;border:2px solid var(--line);border-radius:18px;padding:22px 24px;transform:rotate(1.5deg);box-shadow:6px 6px 0 var(--line)}
+.board h2{font-size:1.5rem;margin-bottom:10px}
+.board ul{list-style:none;margin:0;padding:0}
+.board li{display:flex;justify-content:space-between;gap:12px;padding:7px 0;border-top:1.5px dashed #3b1f3a;font-weight:600}
+.board li span:last-child{font-weight:400;white-space:nowrap}
+section{padding:48px 0}
+section>.wrap>h2,.sec-h{font-size:clamp(2rem,5vw,3rem);margin-bottom:8px}
+.sub{color:var(--mut);margin:0 0 26px;max-width:52ch}
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:22px}
+.tabs button{font:inherit;font-weight:600;background:transparent;color:var(--ink);border:2px solid var(--line);border-radius:999px;padding:7px 18px;cursor:pointer}
+.tabs button[aria-pressed="true"]{background:var(--ink);color:var(--bg)}
+.grid{display:grid;gap:16px;grid-template-columns:repeat(auto-fill,minmax(230px,1fr))}
+.item{background:var(--surface);border:2px solid var(--line);border-radius:16px;padding:18px;display:flex;flex-direction:column;gap:6px}
+.item .em{font-size:2.4rem;line-height:1}
+.item h3{font-size:1.3rem}
+.item p{margin:0;color:var(--mut);font-size:.95rem;flex:1}
+.row{display:flex;justify-content:space-between;align-items:center;margin-top:8px}
+.price{font-weight:700}
+.qty{display:flex;align-items:center;gap:8px}
+.qty button{width:34px;height:34px;border-radius:50%;border:2px solid var(--line);background:var(--butter);color:#3b1f3a;font:inherit;font-weight:700;font-size:1.1rem;line-height:1;cursor:pointer}
+.qty output{min-width:1.2em;text-align:center;font-weight:700}
+.order{background:var(--rose);color:#3b1f3a;border-block:2px solid var(--line)}
+.order .box{display:grid;gap:26px}
+@media(min-width:800px){.order .box{grid-template-columns:1fr 1fr}}
+.order .sub{color:#4a2a47}
+.sum{background:#fff8;border:2px solid #3b1f3a;border-radius:16px;padding:18px}
+.sum ul{list-style:none;margin:0 0 12px;padding:0}
+.sum li{display:flex;justify-content:space-between;padding:5px 0;border-bottom:1px dashed #3b1f3a}
+.sum .tot{display:flex;justify-content:space-between;font-weight:700;font-size:1.2rem;margin-bottom:14px}
+.sum .none{color:#4a2a47;margin:0 0 12px}
+label{display:block;font-weight:600;margin-bottom:12px}
+input,select{display:block;width:100%;font:inherit;margin-top:4px;padding:10px 12px;border:2px solid #3b1f3a;border-radius:10px;background:#fffdf5;color:#3b1f3a}
+.hint{font-size:.9rem;margin:10px 0 0;min-height:1.3em}
+.visit{display:grid;gap:26px}
+@media(min-width:800px){.visit{grid-template-columns:1fr 1fr}}
+.hours{width:100%;border-collapse:collapse}
+.hours td{padding:9px 0;border-bottom:1.5px solid var(--line)}
+.hours td:last-child{text-align:right;font-weight:600}
+footer{border-top:2px solid var(--line);padding:26px 0;font-size:.92rem;color:var(--mut)}
+footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}
+footer button{font:inherit;background:none;border:0;color:inherit;text-decoration:underline;cursor:pointer}
+@media(max-width:520px){nav .links a:nth-child(3){display:none}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<header><div class="wrap"><nav>
+  <a class="logo" href="#top">Little Oven</a>
+  <div class="links"><a href="#menu">Menu</a><a href="#order">Pre-order</a><a href="#visit">Visit</a></div>
+</nav></div></header>
+
+<main id="top">
+<div class="wrap hero">
+  <div>
+    <h1>Baked before sunrise.</h1>
+    <p>Sourdough, buttery pastries and small-batch cakes, made in our neighborhood oven every morning.</p>
+    <a class="btn" href="#order">Pre-order for tomorrow</a>
+  </div>
+  <aside class="board" aria-label="Fresh today">
+    <h2>Out of the oven today</h2>
+    <ul>
+      <li><span>Country sourdough</span><span>7 am</span></li>
+      <li><span>Butter croissants</span><span>7:30 am</span></li>
+      <li><span>Cardamom buns</span><span>8 am</span></li>
+      <li><span>Chocolate babka</span><span>10 am</span></li>
+    </ul>
+  </aside>
+</div>
+
+<section id="menu"><div class="wrap">
+  <h2>The menu</h2>
+  <p class="sub">Everything is made by hand with real butter and slow-fermented dough. Add items below and send them as a pre-order.</p>
+  <div class="tabs" id="tabs" role="group" aria-label="Menu categories"></div>
+  <div class="grid" id="grid"></div>
+</div></section>
+
+<section class="order" id="order"><div class="wrap box">
+  <div>
+    <h2 class="sec-h">Pre-order</h2>
+    <p class="sub">Order by 6 pm and pick up fresh the next morning. We’ll confirm by message.</p>
+    <label>Your name<input id="name" autocomplete="name" placeholder="Name for the pickup bag"></label>
+    <label>Pickup time
+      <select id="time"><option>7:30 am</option><option>8:30 am</option><option>10:00 am</option><option>12:00 pm</option><option>4:00 pm</option></select>
+    </label>
+  </div>
+  <div class="sum" aria-live="polite">
+    <h3 style="margin-bottom:10px">Your order</h3>
+    <p class="none" id="none">Nothing yet. Add something from the menu.</p>
+    <ul id="lines"></ul>
+    <div class="tot"><span>Total</span><span id="total">₹0</span></div>
+    <button class="btn" id="send" style="width:100%">Send pre-order by email</button>
+    <p class="hint" id="hint"></p>
+  </div>
+</div></section>
+
+<section id="visit"><div class="wrap visit">
+  <div>
+    <h2 class="sec-h">Visit us</h2>
+    <p class="sub">12 Baker Street, next to the old post office. Look for the line out the door on weekend mornings.</p>
+    <p>hello@littleoven.example<br>+00 000 000 0000</p>
+  </div>
+  <table class="hours" aria-label="Opening hours">
+    <tr><td>Monday to Friday</td><td>7 am to 6 pm</td></tr>
+    <tr><td>Saturday</td><td>7 am to 4 pm</td></tr>
+    <tr><td>Sunday</td><td>8 am to 2 pm</td></tr>
+  </table>
+</div></section>
+</main>
+
+<footer><div class="wrap"><span>© 2026 Little Oven Bakery</span><button id="theme">Switch theme</button></div></footer>
+
+<script>
+(function(){
+var items=[
+{c:"Bread",e:"🍞",n:"Country sourdough",d:"Crackly crust, open crumb, 48-hour ferment.",p:280},
+{c:"Bread",e:"🥖",n:"Seeded baguette",d:"Sesame, flax and sunflower seeds.",p:160},
+{c:"Bread",e:"🥯",n:"Rye bagels (4)",d:"Boiled, then baked. Great toasted.",p:220},
+{c:"Pastry",e:"🥐",n:"Butter croissant",d:"Laminated by hand, 27 layers.",p:140},
+{c:"Pastry",e:"🥮",n:"Cardamom bun",d:"Soft, sticky and lightly spiced.",p:130},
+{c:"Pastry",e:"🍫",n:"Chocolate babka",d:"Dark chocolate swirled through brioche.",p:320},
+{c:"Cakes",e:"🍰",n:"Lemon olive oil cake",d:"Moist and bright, with a thin glaze.",p:420},
+{c:"Cakes",e:"🎂",n:"Pistachio rose cake",d:"Whole cake, serves 8. Order a day ahead.",p:1450},
+{c:"Cookies",e:"🍪",n:"Brown butter cookie",d:"Chewy middle, crisp edge, sea salt.",p:90},
+{c:"Cookies",e:"🥜",n:"Almond biscotti (6)",d:"Twice baked, perfect for dunking.",p:200}
+];
+var cats=["All","Bread","Pastry","Cakes","Cookies"],cur="All",cart={};
+var tabs=document.getElementById("tabs"),grid=document.getElementById("grid");
+function drawTabs(){tabs.innerHTML="";cats.forEach(function(c){var b=document.createElement("button");b.textContent=c;b.setAttribute("aria-pressed",String(c===cur));b.onclick=function(){cur=c;drawTabs();drawGrid()};tabs.appendChild(b)})}
+function drawGrid(){
+  grid.innerHTML="";
+  items.forEach(function(it,i){
+    if(cur!=="All"&&it.c!==cur)return;
+    var el=document.createElement("article");el.className="item";
+    el.innerHTML='<div class="em" aria-hidden="true"></div><h3></h3><p></p><div class="row"><span class="price"></span><div class="qty"><button aria-label="Remove one">−</button><output>0</output><button aria-label="Add one">+</button></div></div>';
+    el.querySelector(".em").textContent=it.e;
+    el.querySelector("h3").textContent=it.n;
+    el.querySelector("p").textContent=it.d;
+    el.querySelector(".price").textContent="₹"+it.p;
+    var out=el.querySelector("output"),bs=el.querySelectorAll("button");
+    out.textContent=cart[i]||0;
+    bs[0].onclick=function(){change(i,-1);out.textContent=cart[i]||0};
+    bs[1].onclick=function(){change(i,1);out.textContent=cart[i]||0};
+    grid.appendChild(el);
+  });
+}
+function change(i,d){cart[i]=Math.max(0,(cart[i]||0)+d);if(!cart[i])delete cart[i];drawCart()}
+function drawCart(){
+  var ul=document.getElementById("lines"),t=0,keys=Object.keys(cart);
+  ul.innerHTML="";
+  keys.forEach(function(k){
+    var it=items[k],q=cart[k],li=document.createElement("li"),a=document.createElement("span"),b=document.createElement("span");
+    a.textContent=q+" × "+it.n;b.textContent="₹"+(q*it.p);t+=q*it.p;li.appendChild(a);li.appendChild(b);ul.appendChild(li);
+  });
+  document.getElementById("none").style.display=keys.length?"none":"block";
+  document.getElementById("total").textContent="₹"+t;
+}
+document.getElementById("send").onclick=function(){
+  var hint=document.getElementById("hint"),name=document.getElementById("name").value.trim(),keys=Object.keys(cart);
+  if(!keys.length){hint.textContent="Add at least one item to your order.";return}
+  if(!name){hint.textContent="Enter a name so we can label your bag.";return}
+  var body="Pre-order for "+name+"\nPickup: "+document.getElementById("time").value+"\n\n",t=0;
+  keys.forEach(function(k){body+=cart[k]+" x "+items[k].n+" (₹"+cart[k]*items[k].p+")\n";t+=cart[k]*items[k].p});
+  body+="\nTotal: ₹"+t;
+  hint.textContent="Opening your email app…";
+  location.href="mailto:hello@littleoven.example?subject="+encodeURIComponent("Pre-order for "+name)+"&body="+encodeURIComponent(body);
+};
+document.getElementById("theme").onclick=function(){
+  var r=document.documentElement,d=r.getAttribute("data-theme")==="dark"||(!r.getAttribute("data-theme")&&matchMedia("(prefers-color-scheme: dark)").matches);
+  r.setAttribute("data-theme",d?"light":"dark");
+};
+drawTabs();drawGrid();drawCart();
+})();
+</script>
+</body>
+</html>
